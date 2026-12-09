@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-210255-FAD4-UniformSignallingGameValues",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X_1$ and $X_2$ be finite nonempty question sets with $|X_1|=m$ and $|X_2|=n$. Alice receives $x\\in X_1$ and Bob receives $y\\in X_2$, with $(x,y)$ drawn uniformly from $X_1\\times X_2$. Alice answers $a\\in X_2$ and Bob answers $b\\in X_1$. They win precisely if $a=y$ and $b=x$. Is it true that for every such $m,n$ the classical, finite-dimensional quantum and no-signalling values of this game all equal $1/\\max(m,n)$? The target asserts both that every strategy in each class has winning probability at most $1/\\max(m,n)$ and that each class has an attaining strategy.",
+          "title": "Classical, Quantum and No-Signalling Values of the Uniform Signalling Game",
+          "value": "The common value $1/\\max(m,n)$ quantifies how often Alice and Bob can both guess correctly using local strategies, even with no-signalling correlations. When they may exchange their questions, they can win every round."
+        },
+        "zh": {
+          "statement": "设 $X_1,X_2$ 为两个有限非空问题集，且 $|X_1|=m$、$|X_2|=n$。从 $X_1\\times X_2$ 均匀抽取问题对 $(x,y)$，把 $x$ 交给 Alice，把 $y$ 交给 Bob。Alice 回答 $a\\in X_2$，Bob 回答 $b\\in X_1$。当且仅当 $a=y$ 且 $b=x$ 时两人获胜。对任意这样的 $m,n$，该博弈的经典值、有限维量子值与无信号值是否都等于 $1/\\max(m,n)$？目标断言每类策略的获胜概率均不超过 $1/\\max(m,n)$，而且每类都存在达到这个上界的策略。",
+          "title": "均匀信号博弈的经典值、量子值与无信号值",
+          "value": "共同值 $1/\\max(m,n)$ 给出双方通过局部策略同时猜对的最优概率，即使用上无信号关联也是如此。允许双方互相告知问题时，他们每局都能获胜。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Akshay Seshadri",
+          "Felix Leditzky",
+          "Vikesh Siddhu",
+          "Graeme Smith"
+        ],
+        "locator": "arXiv:2205.13538v3. §3.2.1, p. 23 (PDF p. 23), paragraph beginning “In fact, we verify through numerical simulations”, ending with “Thus, we expect … for the signalling game.” The game is defined on p. 22, and Eq. (46) and the following paragraphs on p. 23 give the classical value. Strategy definitions and uniform value appear in §§2.1–2.2, pp. 4–6.",
+        "path": "README.md",
+        "prior_credit": "Seshadri, Leditzky, Siddhu and Smith compute the classical value in §3.2.1, Eq. (46) and the following paragraphs. They report numerical no-signalling checks for 2 ≤ m,n ≤ 10 and expect equality of the three game values. TrureTuring's fixed Lean theorem proves attainment and the upper bound in all three classes for arbitrary positive m,n.",
+        "revision": "6ad8f7b64a0650c8f8a5829a890eeb47102b0822",
+        "sha256": "ed82d431e9199c3bed8bf66095e29635e4fc2645cbe91a232531c1232b6133c9"
+      },
+      "state": "preparing",
+      "target_digest": "85d1a808dd9b9953cde72ef4b5a98aa58b00ad4efdac007be61c111ec2bccb3b"
+    }
+  }
 }
