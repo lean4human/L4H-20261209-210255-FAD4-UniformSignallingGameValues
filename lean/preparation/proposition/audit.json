@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Unequal cardinalities are allowed. When either cardinality is one, its question and the other player’s corresponding answer are uniquely determined.",
+      "clause": "question-and-answer-sets",
+      "conclusion": "The argument types enforce the exchanged answer alphabets. The payoff applies the box to the answer pair formed by the other player’s question, as specified by the game.",
+      "definitions": "The box accepts Alice’s answer in Fin n, Bob’s answer in Fin m, Alice’s question in Fin m and Bob’s question in Fin n. Bijections with the finite question sets transport questions and their corresponding answer labels together.",
+      "dependencies": "The game uses finite index types and transports the uniform distribution and winning relation by bijections between equally sized finite alphabets.",
+      "hypotheses": "Each alphabet is finite and nonempty. The uniform law has support on the complete Cartesian product, and the players receive their own coordinates.",
+      "nonvacuity": "The two positive cardinalities give an inhabited question product and an inhabited answer product, so sampling and answering are defined.",
+      "quantifiers": "The target ranges over every pair of natural cardinalities m and n with individual lower bounds of one. Questions and answers then range over the entire finite index types of the indicated sizes.",
+      "scope_and_credit": "The swapped alphabets and the unique winning answer for each question pair are due to Seshadri, Leditzky, Siddhu and Smith in §3.2.1, p. 22.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one singleton alphabet one finite sum has a single term. With two singleton alphabets the unique normalized entry has unit weight and payoff one.",
+      "clause": "uniform-winning-probability",
+      "conclusion": "For a question pair x,y the successful answers are y,x. Summing those probabilities and dividing by the number of question pairs is exactly the uniform winning probability.",
+      "definitions": "In the argument order answer, answer, question, question, the unique winning entry is p y x x y. The scalar factor is the reciprocal of the real product of m and n.",
+      "dependencies": "The payoff combines the uniform specialization of §2.2 Eq. (5) with the winning relation of §3.2.1. Lean uses finite sums and ordinary real arithmetic.",
+      "hypotheses": "Positive m and n make the denominator nonzero. The strategy class definitions supply the relevant conditional probability distributions.",
+      "nonvacuity": "A constant deterministic response exists for each player because both answer alphabets are inhabited. Its conditional box yields a defined winning probability.",
+      "quantifiers": "The average sums over every Alice question and every Bob question for any box. It is the payoff used by each of the three value sets.",
+      "scope_and_credit": "The source authors define the game value in §2.2, p. 6. The specialization in §3.2.1, p. 23, Eq. (46) uses deterministic responses for the classical case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If either alphabet has one element, constant functions still exist in both directions. If both have one element, those functions win on the sole pair.",
+      "clause": "classical-strategies",
+      "conclusion": "The deterministic payoff set gives the general classical optimum because shared randomness and local stochastic choices give mixtures of deterministic strategies, and a linear average of payoffs respects their upper bound.",
+      "definitions": "The indicator is one exactly when the given answer equals the response to the local question. The product of the two indicators is the deterministic conditional box.",
+      "dependencies": "This clause uses the common payoff and the deterministic local optimum in §2.2, p. 5. Linearity of the payoff justifies extending a deterministic upper bound to shared-randomness strategies.",
+      "hypotheses": "Both functions use their own question only and take values in the opposite alphabet. The finite classical optimum is attained by a deterministic pair as stated in §2.2.",
+      "nonvacuity": "The positive alphabet sizes permit constant response functions and their probability box, so the classical value set already contains a feasible payoff.",
+      "quantifiers": "A classical winning value is witnessed by one pair of local response functions on the complete question alphabets. The greatest-element claim bounds every such payoff and asserts one attains it.",
+      "scope_and_credit": "The classical optimum reduction and the computed sharp classical value come from the source authors in §2.2, p. 5, and §3.2.1, p. 23, Eq. (46) and its following calculation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero local dimension makes the joint trace zero and cannot witness a density matrix of trace one. A singleton answer alphabet permits the identity as the sole POVM effect.",
+      "clause": "quantum-strategies",
+      "conclusion": "The box computes the real joint probability via the Kronecker product of the selected effects. The trace is real by Hermiticity and cyclicity, so taking its real part preserves the probability entering the uniform payoff.",
+      "definitions": "The shared state is positive semidefinite and trace one on the product space. Each POVM consists of positive semidefinite answer effects summing to the local identity, and the box takes the real part of the Born trace.",
+      "dependencies": "The model uses Mathlib complex matrices, positive semidefiniteness, trace and Kronecker product. The probability rule is given in §2.1, p. 4, and §2.2, Eq. (3).",
+      "hypotheses": "The bipartite state is finite-dimensional, and an effect is chosen from each player’s local POVM by their own question and answer. These restrictions make the product measurement local.",
+      "nonvacuity": "One-dimensional local spaces with shared state one and the scalar deterministic indicators as effects provide valid quantum strategies for nonempty alphabets.",
+      "quantifiers": "Quantum payoffs range over both finite local dimensions, all eligible shared states, and both measurement families. There is one POVM for every local question of each player.",
+      "scope_and_credit": "The source authors define the finite matrix model and ask whether its game value equals the classical value. The fixed TrureTuring declaration establishes the finite-dimensional sharp value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a question alphabet is a singleton, independence with respect to its question holds automatically. Normalization and the conditions involving the other alphabet still govern the distribution.",
+      "clause": "no-signalling-strategies",
+      "conclusion": "These are the two-player no-signalling conditions of Eq. (4), expressed as equal marginals for any two choices of the remote question, with the conditional distribution requirements made explicit.",
+      "definitions": "Summing over Bob’s answers gives Alice’s marginal, constant as Bob’s question varies. Summing over Alice’s answers gives Bob’s marginal, constant as Alice’s question varies.",
+      "dependencies": "This clause uses finite sums and Eq. (4) of §2.2, pp. 5–6, together with the paper’s definition of a strategy as a conditional distribution.",
+      "hypotheses": "Each box is a nonnegative normalized real conditional distribution on the full answer product. Both marginal restrictions apply simultaneously for every question pair.",
+      "nonvacuity": "Assigning probability one to the same fixed answer pair for every question pair gives a nonnegative normalized box satisfying both marginal equations.",
+      "quantifiers": "Nonnegativity ranges over every answer and question tuple, normalization over every question pair, and each marginal equality over every answer of the retained player and every variation of the opposite question.",
+      "scope_and_credit": "The source authors give the general marginal definition and report numerical game-value checks. The fixed TrureTuring theorem provides the universal sharp result used for this registration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive size conditions include singleton and unequal alphabets. At m=n=1 the required value is one, consistent with both exchanged answers being forced.",
+      "clause": "common-sharp-value",
+      "conclusion": "All three values are attained and equal to the reciprocal of the larger cardinality. Attainment supplies a maximum and therefore also gives the supremum in the paper’s formula.",
+      "definitions": "The three sets collect real win probabilities from their respective strategies. IsGreatest asserts that the specified probability belongs to its set and dominates every probability in that set.",
+      "dependencies": "The statement uses the finite real payoff sets and Mathlib’s IsGreatest. The paper supplies the classical value and motivating numerical evidence, and the fixed theorem supplies both obligations for every class.",
+      "hypotheses": "The two cardinalities must be positive, the sampling is uniform, and the class definitions impose exactly the specified game and strategy restrictions.",
+      "nonvacuity": "Each class is populated for positive sizes by constant responses or their local realizations. Membership at the claimed optimal value is itself part of each IsGreatest obligation.",
+      "quantifiers": "The proposition covers every pair m,n of positive natural numbers and all three strategy classes for each pair. Each greatest element requires a witness and an upper bound for every member.",
+      "scope_and_credit": "On p. 23 the paper moves from numerical checks on game values to a sentence with channel subscripts. Eq. (5) and the surrounding references to winning probability fix the game-value reading. The published authors computed the classical value, and TrureTuring proved the three sharp values.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8fadb10bad04c699735891bdb59e373e168c25d0fc6e23acf10765ff41bebe63",
+  "repository": "lean4human/L4H-20261209-210255-FAD4-UniformSignallingGameValues",
+  "reviewer_operation": "site-review-rm9kpXkM-TaMSxrjqVPpTUqL4TzfqjfWNZ_pVHiei24",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Target cover both finite nonempty alphabets, the complete uniform question law, the swapped answers and unique winning pair, and all three strategy models defined in §§2.1–2.2. For every positive pair the target specifies the same sharp value with both membership and an upper bound in each payoff set. Section 3.2.1 gives the classical optimum and states the broader game-value expectation after bounded numerical checks. Section 2.2 and the immediate discussion identify the game payoff behind the channel subscripts on p. 23. The channel capacities and feedback questions have separate source locations and proof obligations.",
+  "source_digest": "ed82d431e9199c3bed8bf66095e29635e4fc2645cbe91a232531c1232b6133c9",
+  "target_id": "proposition"
+}
