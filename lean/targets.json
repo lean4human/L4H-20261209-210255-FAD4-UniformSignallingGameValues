@@ -24,6 +24,30 @@
           "value": "共同值 $1/\\max(m,n)$ 给出双方通过局部策略同时猜对的最优概率，即使用上无信号关联也是如此。允许双方互相告知问题时，他们每局都能获胜。"
         }
       },
+      "review": {
+        "boundary_cases": "Both sizes can be one or unequal. For positive sizes the uniform denominator is nonzero, and trace one excludes any zero-dimensional shared state. The pair of singleton alphabets has a single winning answer pair and payoff one.",
+        "correspondence": {
+          "conclusion": "For every allowed pair of cardinalities the reciprocal of their maximum is an attained upper bound of each of the three real payoff sets, as expressed by three IsGreatest conjuncts.",
+          "correspondence": "Relabelling by Fin preserves the uniform law and the swapped winning answers. Sections 2.1–2.2 identify the probability models and justify the deterministic classical optimum. The surrounding discussion on p. 23 identifies the expectation as a statement about game values.",
+          "definitions": "Finite alphabets become Fin types with swapped answer types. The payoff is the uniform real average of the uniquely winning entries, with deterministic local responses, finite bipartite Born measurements and normalized no-signalling boxes defining the three payoff sets.",
+          "hypotheses": "Both alphabets are finite and nonempty. Sampling is uniform on their full product. Local responses and measurements depend on each player’s question, and each no-signalling marginal is independent of the other question.",
+          "reviewer": "site-review-rm9kpXkM-TaMSxrjqVPpTUqL4TzfqjfWNZ_pVHiei24",
+          "scope": "The target covers the two-player finite-alphabet uniform game with arbitrary finite local quantum dimensions. The paper’s classical calculation and bounded numerical checks give context. The channel sum rates and asymptotics are separate consequences discussed by the authors.",
+          "source_statement": "arXiv:2205.13538v3, §3.2.1, pp. 22–23, gives the signalling game and the expectation in the paragraph beginning “In fact, we verify through numerical simulations”. Strategy definitions and the uniform value are in §§2.1–2.2, pp. 4–6."
+        },
+        "dependencies": "The frozen Target imports Mathlib. The source correspondence uses the winning relation, the uniform specialization of Eq. (5), and the strategy definitions of §§2.1–2.2. The proof citation is the independently pinned TrureTuring result.",
+        "domains": "Question indices are Fin m and Fin n for positive natural m and n. The answers use the opposite alphabet, the payoff is real, and local dimensions range over finite complex matrix spaces.",
+        "evidence": {
+          "audit_sha256": "98469a2710d98ebc8b033e5e53123f6b2992f884e4fb06e3c5c68019d1176761",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8fadb10bad04c699735891bdb59e373e168c25d0fc6e23acf10765ff41bebe63"
+        },
+        "nonvacuity": "Both players can choose constant responses. Their scalar POVMs and the corresponding fixed-output box are legal quantum and no-signalling strategies. Each greatest-element assertion additionally requires attainment at the stated value.",
+        "preparer": "site-publication-6ad8f7b64a0650c8f8a5829a890eeb47102b0822",
+        "reviewer": "site-review-rm9kpXkM-TaMSxrjqVPpTUqL4TzfqjfWNZ_pVHiei24",
+        "source_sha256": "ed82d431e9199c3bed8bf66095e29635e4fc2645cbe91a232531c1232b6133c9",
+        "target_digest": "85d1a808dd9b9953cde72ef4b5a98aa58b00ad4efdac007be61c111ec2bccb3b"
+      },
       "source": {
         "authors": [
           "Akshay Seshadri",
@@ -37,7 +61,7 @@
         "revision": "6ad8f7b64a0650c8f8a5829a890eeb47102b0822",
         "sha256": "ed82d431e9199c3bed8bf66095e29635e4fc2645cbe91a232531c1232b6133c9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "85d1a808dd9b9953cde72ef4b5a98aa58b00ad4efdac007be61c111ec2bccb3b"
     }
   }
