@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X_1$ and $X_2$ be finite nonempty question sets with $|X_1|=m$ and $|X_2|=n$. Alice receives $x\\in X_1$ and Bob receives $y\\in X_2$, with $(x,y)$ drawn uniformly from $X_1\\times X_2$. Alice answers $a\\in X_2$ and Bob answers $b\\in X_1$.",
+      "id": "question-and-answer-sets",
+      "lean_fragment": "noncomputable def UniformSignallingGame.deterministicBox {m n : ℕ}\n    (fa : Fin m → Fin n) (fb : Fin n → Fin m)\n    (a : Fin n) (b : Fin m) (x : Fin m) (y : Fin n) : ℝ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a conditional distribution $p(a,b\\mid x,y)$ the winning probability is $\\frac{1}{mn}\\sum_{x\\in X_1}\\sum_{y\\in X_2}p(y,x\\mid x,y)$.",
+      "id": "uniform-winning-probability",
+      "lean_fragment": "/-- The uniform average of the probabilities that both players guess correctly. -/\nnoncomputable def UniformSignallingGame.winProb {m n : ℕ}\n    (p : Fin n → Fin m → Fin m → Fin n → ℝ) : ℝ :=\n  (1 / ((m : ℝ) * n)) * ∑ x, ∑ y, p y x x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the classical optimum it suffices to use deterministic local functions $f_A:X_1\\to X_2$ and $f_B:X_2\\to X_1$, as in §2.2.",
+      "id": "classical-strategies",
+      "lean_fragment": "noncomputable def UniformSignallingGame.answerIndicator {m n : ℕ}\n    (f : Fin m → Fin n) (x : Fin m) (a : Fin n) : ℝ :=\n  if f x = a then 1 else 0\n\nnoncomputable def UniformSignallingGame.deterministicBox {m n : ℕ}\n    (fa : Fin m → Fin n) (fb : Fin n → Fin m)\n    (a : Fin n) (b : Fin m) (x : Fin m) (y : Fin n) : ℝ :=\n  UniformSignallingGame.answerIndicator fa x a * UniformSignallingGame.answerIndicator fb y b\n\n/-- Deterministic local responses suffice for the classical optimum in this game. -/\ndef UniformSignallingGame.classicalValues (m n : ℕ) : Set ℝ :=\n  {v | ∃ (fa : Fin m → Fin n) (fb : Fin n → Fin m),\n    UniformSignallingGame.winProb (UniformSignallingGame.deterministicBox fa fb) = v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A quantum strategy uses a shared finite-dimensional bipartite density matrix $\\rho$ and a local POVM for each question. If the effects for answers $a,b$ are $A_a^x,B_b^y$, then $p(a,b\\mid x,y)=\\operatorname{Re}\\operatorname{Tr}(\\rho(A_a^x\\otimes B_b^y))$.",
+      "id": "quantum-strategies",
+      "lean_fragment": "def UniformSignallingGame.IsDensity {d : Type*} [Fintype d] [DecidableEq d]\n    (rho : Matrix d d ℂ) : Prop :=\n  rho.PosSemidef ∧ Matrix.trace rho = 1\n\ndef UniformSignallingGame.IsPOVM {d o : Type*} [Fintype d] [DecidableEq d] [Fintype o]\n    (effects : o → Matrix d d ℂ) : Prop :=\n  (∀ outcome, (effects outcome).PosSemidef) ∧ (∑ outcome, effects outcome) = 1\n\n/-- The shared state and one local measurement for each question. -/\ndef UniformSignallingGame.IsQuantumStrategy {m n da db : ℕ}\n    (rho : Matrix (Fin da × Fin db) (Fin da × Fin db) ℂ)\n    (a : Fin m → Fin n → Matrix (Fin da) (Fin da) ℂ)\n    (b : Fin n → Fin m → Matrix (Fin db) (Fin db) ℂ) : Prop :=\n  UniformSignallingGame.IsDensity rho ∧\n    (∀ x, UniformSignallingGame.IsPOVM (a x)) ∧\n    (∀ y, UniformSignallingGame.IsPOVM (b y))\n\nnoncomputable def UniformSignallingGame.quantumBox {m n da db : ℕ}\n    (rho : Matrix (Fin da × Fin db) (Fin da × Fin db) ℂ)\n    (a : Fin m → Fin n → Matrix (Fin da) (Fin da) ℂ)\n    (b : Fin n → Fin m → Matrix (Fin db) (Fin db) ℂ)\n    (u : Fin n) (v : Fin m) (x : Fin m) (y : Fin n) : ℝ :=\n  (Matrix.trace (rho * (a x u ⊗ₖ b y v))).re\n\n/-- Winning probabilities over all finite local dimensions. -/\ndef UniformSignallingGame.quantumValues (m n : ℕ) : Set ℝ :=\n  {v | ∃ (da db : ℕ) (rho : Matrix (Fin da × Fin db) (Fin da × Fin db) ℂ)\n    (a : Fin m → Fin n → Matrix (Fin da) (Fin da) ℂ)\n    (b : Fin n → Fin m → Matrix (Fin db) (Fin db) ℂ),\n    UniformSignallingGame.IsQuantumStrategy rho a b ∧\n      UniformSignallingGame.winProb (UniformSignallingGame.quantumBox rho a b) = v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A no-signalling strategy is a nonnegative conditional distribution, normalized for every question pair, in which Alice's answer marginal is independent of $y$ and Bob's answer marginal is independent of $x$.",
+      "id": "no-signalling-strategies",
+      "lean_fragment": "/-- Conditional probabilities, indexed by the two answers and then the two questions. -/\ndef UniformSignallingGame.IsNoSignalling {m n : ℕ}\n    (p : Fin n → Fin m → Fin m → Fin n → ℝ) : Prop :=\n  (∀ a b x y, 0 ≤ p a b x y) ∧\n  (∀ x y, ∑ a, ∑ b, p a b x y = 1) ∧\n  (∀ a x y z, ∑ b, p a b x y = ∑ b, p a b x z) ∧\n  (∀ b x z y, ∑ a, p a b x y = ∑ a, p a b z y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every such $m,n$ the classical, finite-dimensional quantum and no-signalling values of this game all equal $1/\\max(m,n)$? The target asserts both that every strategy in each class has winning probability at most $1/\\max(m,n)$ and that each class has an attaining strategy.",
+      "id": "common-sharp-value",
+      "lean_fragment": "def UniformSignallingGame.noSignallingValues (m n : ℕ) : Set ℝ :=\n  {v | ∃ p : Fin n → Fin m → Fin m → Fin n → ℝ,\n    UniformSignallingGame.IsNoSignalling p ∧ UniformSignallingGame.winProb p = v}\n\n/-- The common value is attained in each strategy class and bounds it from above. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m n : ℕ, 1 ≤ m → 1 ≤ n →\n    IsGreatest (UniformSignallingGame.noSignallingValues m n) (1 / (max m n : ℝ)) ∧\n    IsGreatest (UniformSignallingGame.quantumValues m n) (1 / (max m n : ℝ)) ∧\n    IsGreatest (UniformSignallingGame.classicalValues m n) (1 / (max m n : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6ad8f7b64a0650c8f8a5829a890eeb47102b0822",
+  "reading": {
+    "en": {
+      "contribution": "The statement fixes one exact probability for each pair of positive alphabet sizes. It requires both a universal upper bound and an attaining strategy in each of the three classes.",
+      "credit": "Seshadri, Leditzky, Siddhu and Smith compute the classical value and report no-signalling numerical checks for sizes two through ten before stating their expectation in §3.2.1. The fixed TrureTuring declaration proves the three exact values for all positive sizes.",
+      "motivation": "The signalling game measures how often two separated players can both guess the other player’s uniformly sampled question. The largest question alphabet determines the conjectured optimal success probability, even with quantum or no-signalling correlations.",
+      "statement": "Let $X_1$ and $X_2$ be finite nonempty question sets with $|X_1|=m$ and $|X_2|=n$. Alice receives $x\\in X_1$ and Bob receives $y\\in X_2$, with $(x,y)$ drawn uniformly from $X_1\\times X_2$. Alice answers $a\\in X_2$ and Bob answers $b\\in X_1$. They win precisely if $a=y$ and $b=x$. Is it true that for every such $m,n$ the classical, finite-dimensional quantum and no-signalling values of this game all equal $1/\\max(m,n)$? The target asserts both that every strategy in each class has winning probability at most $1/\\max(m,n)$ and that each class has an attaining strategy.",
+      "title": "Classical, Quantum and No-Signalling Values of the Uniform Signalling Game"
+    },
+    "zh": {
+      "contribution": "这一陈述对任意两个正的问题集大小规定同一个精确胜率，并要求在经典、有限维量子、无信号三类策略中分别给出普遍上界及取得上界的策略。",
+      "credit": "Seshadri、Leditzky、Siddhu 和 Smith 在第 3.2.1 节计算了经典值，报告了两个大小都在 2 至 10 之间的无信号数值检验，并提出三类博弈值相等的预期。TrureTuring 的固定声明证明了所有正大小下三类策略的精确值。",
+      "motivation": "信号博弈衡量两名玩家各自收到均匀抽取的问题后，同时猜中对方问题的最优概率。论文预期，即使允许量子或无信号关联，这个概率仍由较大的问题集大小决定。",
+      "statement": "设 $X_1,X_2$ 为两个有限非空问题集，且 $|X_1|=m$、$|X_2|=n$。从 $X_1\\times X_2$ 均匀抽取问题对 $(x,y)$，把 $x$ 交给 Alice，把 $y$ 交给 Bob。Alice 回答 $a\\in X_2$，Bob 回答 $b\\in X_1$。当且仅当 $a=y$ 且 $b=x$ 时两人获胜。对任意这样的 $m,n$，该博弈的经典值、有限维量子值与无信号值是否都等于 $1/\\max(m,n)$？目标断言每类策略的获胜概率均不超过 $1/\\max(m,n)$，而且每类都存在达到这个上界的策略。",
+      "title": "均匀信号博弈的经典值、量子值与无信号值"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-210255-FAD4-UniformSignallingGameValues",
+  "review_scope": {
+    "boundary_cases": "Both sizes can be one or unequal. For positive sizes the uniform denominator is nonzero, and trace one excludes any zero-dimensional shared state. The pair of singleton alphabets has a single winning answer pair and payoff one.",
+    "correspondence": {
+      "conclusion": "For every allowed pair of cardinalities the reciprocal of their maximum is an attained upper bound of each of the three real payoff sets, as expressed by three IsGreatest conjuncts.",
+      "correspondence": "Relabelling by Fin preserves the uniform law and the swapped winning answers. Sections 2.1–2.2 identify the probability models and justify the deterministic classical optimum. The surrounding discussion on p. 23 identifies the expectation as a statement about game values.",
+      "definitions": "Finite alphabets become Fin types with swapped answer types. The payoff is the uniform real average of the uniquely winning entries, with deterministic local responses, finite bipartite Born measurements and normalized no-signalling boxes defining the three payoff sets.",
+      "hypotheses": "Both alphabets are finite and nonempty. Sampling is uniform on their full product. Local responses and measurements depend on each player’s question, and each no-signalling marginal is independent of the other question.",
+      "reviewer": "site-review-rm9kpXkM-TaMSxrjqVPpTUqL4TzfqjfWNZ_pVHiei24",
+      "scope": "The target covers the two-player finite-alphabet uniform game with arbitrary finite local quantum dimensions. The paper’s classical calculation and bounded numerical checks give context. The channel sum rates and asymptotics are separate consequences discussed by the authors.",
+      "source_statement": "arXiv:2205.13538v3, §3.2.1, pp. 22–23, gives the signalling game and the expectation in the paragraph beginning “In fact, we verify through numerical simulations”. Strategy definitions and the uniform value are in §§2.1–2.2, pp. 4–6."
+    },
+    "dependencies": "The frozen Target imports Mathlib. The source correspondence uses the winning relation, the uniform specialization of Eq. (5), and the strategy definitions of §§2.1–2.2. The proof citation is the independently pinned TrureTuring result.",
+    "domains": "Question indices are Fin m and Fin n for positive natural m and n. The answers use the opposite alphabet, the payoff is real, and local dimensions range over finite complex matrix spaces.",
+    "nonvacuity": "Both players can choose constant responses. Their scalar POVMs and the corresponding fixed-output box are legal quantum and no-signalling strategies. Each greatest-element assertion additionally requires attainment at the stated value.",
+    "preparer": "site-publication-6ad8f7b64a0650c8f8a5829a890eeb47102b0822",
+    "reviewer": "site-review-rm9kpXkM-TaMSxrjqVPpTUqL4TzfqjfWNZ_pVHiei24",
+    "source_sha256": "ed82d431e9199c3bed8bf66095e29635e4fc2645cbe91a232531c1232b6133c9",
+    "target_digest": "85d1a808dd9b9953cde72ef4b5a98aa58b00ad4efdac007be61c111ec2bccb3b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Akshay Seshadri",
+      "Felix Leditzky",
+      "Vikesh Siddhu",
+      "Graeme Smith"
+    ],
+    "locator": "arXiv:2205.13538v3. §3.2.1, p. 23 (PDF p. 23), paragraph beginning “In fact, we verify through numerical simulations”, ending with “Thus, we expect … for the signalling game.” The game is defined on p. 22, and Eq. (46) and the following paragraphs on p. 23 give the classical value. Strategy definitions and uniform value appear in §§2.1–2.2, pp. 4–6.",
+    "path": "README.md",
+    "prior_credit": "Seshadri, Leditzky, Siddhu and Smith compute the classical value in §3.2.1, Eq. (46) and the following paragraphs. They report numerical no-signalling checks for 2 ≤ m,n ≤ 10 and expect equality of the three game values. TrureTuring's fixed Lean theorem proves attainment and the upper bound in all three classes for arbitrary positive m,n.",
+    "revision": "6ad8f7b64a0650c8f8a5829a890eeb47102b0822",
+    "sha256": "ed82d431e9199c3bed8bf66095e29635e4fc2645cbe91a232531c1232b6133c9"
+  },
+  "source_digest": "ed82d431e9199c3bed8bf66095e29635e4fc2645cbe91a232531c1232b6133c9",
+  "sources": {
+    "README.md": {
+      "sha256": "ed82d431e9199c3bed8bf66095e29635e4fc2645cbe91a232531c1232b6133c9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder Kronecker\n\n/-- Conditional probabilities, indexed by the two answers and then the two questions. -/\ndef UniformSignallingGame.IsNoSignalling {m n : ℕ}\n    (p : Fin n → Fin m → Fin m → Fin n → ℝ) : Prop :=\n  (∀ a b x y, 0 ≤ p a b x y) ∧\n  (∀ x y, ∑ a, ∑ b, p a b x y = 1) ∧\n  (∀ a x y z, ∑ b, p a b x y = ∑ b, p a b x z) ∧\n  (∀ b x z y, ∑ a, p a b x y = ∑ a, p a b z y)\n\n/-- The uniform average of the probabilities that both players guess correctly. -/\nnoncomputable def UniformSignallingGame.winProb {m n : ℕ}\n    (p : Fin n → Fin m → Fin m → Fin n → ℝ) : ℝ :=\n  (1 / ((m : ℝ) * n)) * ∑ x, ∑ y, p y x x y\n\nnoncomputable def UniformSignallingGame.answerIndicator {m n : ℕ}\n    (f : Fin m → Fin n) (x : Fin m) (a : Fin n) : ℝ :=\n  if f x = a then 1 else 0\n\nnoncomputable def UniformSignallingGame.deterministicBox {m n : ℕ}\n    (fa : Fin m → Fin n) (fb : Fin n → Fin m)\n    (a : Fin n) (b : Fin m) (x : Fin m) (y : Fin n) : ℝ :=\n  UniformSignallingGame.answerIndicator fa x a * UniformSignallingGame.answerIndicator fb y b\n\n/-- Deterministic local responses suffice for the classical optimum in this game. -/\ndef UniformSignallingGame.classicalValues (m n : ℕ) : Set ℝ :=\n  {v | ∃ (fa : Fin m → Fin n) (fb : Fin n → Fin m),\n    UniformSignallingGame.winProb (UniformSignallingGame.deterministicBox fa fb) = v}\n\ndef UniformSignallingGame.IsDensity {d : Type*} [Fintype d] [DecidableEq d]\n    (rho : Matrix d d ℂ) : Prop :=\n  rho.PosSemidef ∧ Matrix.trace rho = 1\n\ndef UniformSignallingGame.IsPOVM {d o : Type*} [Fintype d] [DecidableEq d] [Fintype o]\n    (effects : o → Matrix d d ℂ) : Prop :=\n  (∀ outcome, (effects outcome).PosSemidef) ∧ (∑ outcome, effects outcome) = 1\n\n/-- The shared state and one local measurement for each question. -/\ndef UniformSignallingGame.IsQuantumStrategy {m n da db : ℕ}\n    (rho : Matrix (Fin da × Fin db) (Fin da × Fin db) ℂ)\n    (a : Fin m → Fin n → Matrix (Fin da) (Fin da) ℂ)\n    (b : Fin n → Fin m → Matrix (Fin db) (Fin db) ℂ) : Prop :=\n  UniformSignallingGame.IsDensity rho ∧\n    (∀ x, UniformSignallingGame.IsPOVM (a x)) ∧\n    (∀ y, UniformSignallingGame.IsPOVM (b y))\n\nnoncomputable def UniformSignallingGame.quantumBox {m n da db : ℕ}\n    (rho : Matrix (Fin da × Fin db) (Fin da × Fin db) ℂ)\n    (a : Fin m → Fin n → Matrix (Fin da) (Fin da) ℂ)\n    (b : Fin n → Fin m → Matrix (Fin db) (Fin db) ℂ)\n    (u : Fin n) (v : Fin m) (x : Fin m) (y : Fin n) : ℝ :=\n  (Matrix.trace (rho * (a x u ⊗ₖ b y v))).re\n\n/-- Winning probabilities over all finite local dimensions. -/\ndef UniformSignallingGame.quantumValues (m n : ℕ) : Set ℝ :=\n  {v | ∃ (da db : ℕ) (rho : Matrix (Fin da × Fin db) (Fin da × Fin db) ℂ)\n    (a : Fin m → Fin n → Matrix (Fin da) (Fin da) ℂ)\n    (b : Fin n → Fin m → Matrix (Fin db) (Fin db) ℂ),\n    UniformSignallingGame.IsQuantumStrategy rho a b ∧\n      UniformSignallingGame.winProb (UniformSignallingGame.quantumBox rho a b) = v}\n\ndef UniformSignallingGame.noSignallingValues (m n : ℕ) : Set ℝ :=\n  {v | ∃ p : Fin n → Fin m → Fin m → Fin n → ℝ,\n    UniformSignallingGame.IsNoSignalling p ∧ UniformSignallingGame.winProb p = v}\n\n/-- The common value is attained in each strategy class and bounds it from above. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m n : ℕ, 1 ≤ m → 1 ≤ n →\n    IsGreatest (UniformSignallingGame.noSignallingValues m n) (1 / (max m n : ℝ)) ∧\n    IsGreatest (UniformSignallingGame.quantumValues m n) (1 / (max m n : ℝ)) ∧\n    IsGreatest (UniformSignallingGame.classicalValues m n) (1 / (max m n : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "85d1a808dd9b9953cde72ef4b5a98aa58b00ad4efdac007be61c111ec2bccb3b"
+  },
+  "target_id": "proposition"
+}
